@@ -8,6 +8,16 @@ A clean Jekyll + GitHub Pages starter for your personal quantum computing site a
 - GitHub Pages deployment workflow (GitHub Actions)
 - Custom domain support via `CNAME`
 - Minimal custom styling in `assets/css/style.scss`
+- Custom interactive `index.html` with a pre-landing profile intro
+
+## Pre-landing profile intro
+
+- The homepage now opens with a profile-style intro panel before the main venqi.io experience.
+- Latest post links are loaded from `https://techievenki.ai/search.json`.
+- If that request fails, a small built-in fallback list is shown.
+- Users can select **“Don’t show this intro next time”**; this preference is stored in browser `localStorage` under `venqi-profile-skip-v1`.
+- Styles live in `assets/gateway/gateway.css` (scoped under `.gw`) and icons in the `assets/gateway/icons.svg` sprite (Lucide UI icons + brand marks). The profile photo is `assets/gateway/venki.jpg` (square crop).
+- Navigation: sidebar **Build log** and **Meet Venki** open techievenki.ai pages, **How I help** and **Learning kits** scroll in-page, and **venqi.io** enters the site. The venqi.io header has **PROFILE** (reopens this intro) and **TECHIEVENKI.AI** links.
 
 ## Local development
 
