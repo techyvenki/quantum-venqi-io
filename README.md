@@ -8,16 +8,15 @@ A clean Jekyll + GitHub Pages starter for your personal quantum computing site a
 - GitHub Pages deployment workflow (GitHub Actions)
 - Custom domain support via `CNAME`
 - Minimal custom styling in `assets/css/style.scss`
-- Custom interactive `index.html` with a pre-landing profile intro
+- Standalone launch page at `/` (`index.html`) that leads to the quantum experience at `/home/`
 
-## Pre-landing profile intro
+## Launch page and routes
 
-- The homepage now opens with a profile-style intro panel before the main venqi.io experience.
-- Latest post links are loaded from `https://techievenki.ai/search.json`.
-- If that request fails, a small built-in fallback list is shown.
-- Users can select **“Don’t show this intro next time”**; this preference is stored in browser `localStorage` under `venqi-profile-skip-v1`.
+- `/` is the launch page. Every visitor sees it, and there is no skip option. It offers **Enter Venki’s AI World** (techievenki.ai) and **Enter Venqi Quantum World** (`/home/`).
+- `/home/` (`home/index.html`) is the interactive venqi.io quantum experience. Its header, and the lesson pages, link back to `/` via **PROFILE**.
+- Latest post links are loaded from `https://techievenki.ai/search.json`. If that request fails, a small built-in fallback list is shown.
 - Styles live in `assets/gateway/gateway.css` (scoped under `.gw`) and icons in the `assets/gateway/icons.svg` sprite (Lucide UI icons + brand marks). The profile photo is `assets/gateway/venki.jpg` (square crop).
-- Navigation: sidebar **Build log** and **Meet Venki** open techievenki.ai pages, **How I help** and **Learning kits** scroll in-page, and **venqi.io** enters the site. The venqi.io header has **PROFILE** (reopens this intro) and **TECHIEVENKI.AI** links.
+- Sidebar **Build log** and **Meet Venki** open techievenki.ai pages, **How I help** and **Learning kits** scroll in-page, and **Quantum world** opens `/home/`.
 
 ## Local development
 

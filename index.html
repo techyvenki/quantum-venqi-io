@@ -3,25 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Venkatesh Duvvuri — Architecture that ships</title>
-<meta name="description" content="Application architect with 12+ years in GenAI and cloud-native delivery. Build notes on techievenki.ai, quantum learning kits on venqi.io.">
+<title>Venkatesh Duvvuri — From cloud to qubits</title>
+<meta name="description" content="Application architect with 12+ years in GenAI and cloud-native delivery, now writing down quantum computing as he learns it. Enter the AI world on techievenki.ai or the quantum world on venqi.io.">
 <meta name="theme-color" content="#f6f0e5">
 <link rel="canonical" href="https://venqi.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://venqi.io/">
-<meta property="og:title" content="Venkatesh Duvvuri — Architecture that ships">
-<meta property="og:description" content="GenAI and cloud-native platforms that hold up under real traffic. Build notes, quantum learning kits and more.">
+<meta property="og:title" content="Venkatesh Duvvuri — From cloud to qubits">
+<meta property="og:description" content="GenAI and cloud-native platforms that hold up under real traffic, plus quantum computing notes anyone can follow.">
 <meta property="og:image" content="https://venqi.io/assets/gateway/venki.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dbf914'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' text-anchor='middle' font-family='Arial' fill='%23171209'%3EV%3C/text%3E%3C/svg%3E">
 <script>
-/* Returning visitors who chose "Skip this intro" go straight to the venqi.io home (use /?intro=1 to see this page again). */
-(function(){
-  try {
-    if(new URLSearchParams(location.search).has("intro")){ return; }
-    if(localStorage.getItem("venqi-profile-skip-v1") === "1"){ location.replace("/home/"); }
-  } catch (e) {}
-})();
+/* The intro used to be skippable; clear any preference saved by that earlier version. */
+try { localStorage.removeItem("venqi-profile-skip-v1"); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +56,7 @@
         <li><a href="#gw-store" data-gw-nav><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#store"/></svg><span>Learning kits</span></a></li>
         <li><a href="https://techievenki.ai/about/" target="_blank" rel="noopener noreferrer"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#user"/></svg><span>Meet Venki</span><svg class="gw-ic gw-ext" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a></li>
         <li><a href="mailto:hello@venqi.io"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#mail"/></svg><span>Say hello</span></a></li>
-        <li class="gw-nav-sep"><a href="/home/" data-gw-enter><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#sparkles"/></svg><span>venqi.io</span></a></li>
+        <li class="gw-nav-sep"><a href="/home/"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#sparkles"/></svg><span>Quantum world</span></a></li>
       </ul>
     </nav>
     <p class="gw-legal">© 2026 Venkatesh Duvvuri.<br>Built with practical systems thinking.</p>
@@ -70,16 +65,13 @@
   <main class="gw-main" id="gw-top">
     <header class="gw-hero">
       <div>
-        <h1>Architecture that ships.</h1>
-        <p class="gw-lead">I design GenAI and cloud-native platforms that hold up under real traffic, then stay close until they run clean.</p>
-        <p class="gw-sub">For engineering teams and product leaders building with AI and the cloud</p>
+        <h1>From cloud to qubits.</h1>
+        <p class="gw-lead">I design GenAI and cloud-native platforms that hold up under real traffic, and I write down what I learn about quantum computing so anyone can follow along.</p>
+        <p class="gw-sub">For engineering teams, product leaders and curious minds building with AI, the cloud and quantum</p>
       </div>
       <div class="gw-cta">
-        <div class="gw-cta-row">
-          <a class="gw-btn" href="https://techievenki.ai/" target="_blank" rel="noopener noreferrer">Browse techievenki.ai</a>
-          <a class="gw-btn is-dark" id="enter-venqi" href="/home/">Enter venqi.io <svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
-        </div>
-        <label class="gw-skip"><input type="checkbox" id="skip-profile-next-time"><span>Skip this intro next time</span></label>
+        <a class="gw-btn" id="enter-ai" href="https://techievenki.ai/" target="_blank" rel="noopener noreferrer">Enter Venki’s AI World <svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
+        <a class="gw-btn is-dark" id="enter-venqi" href="/home/">Enter Venqi Quantum World <svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
       </div>
     </header>
 
@@ -123,7 +115,7 @@
           <div class="gw-head"><span class="gw-icon"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#user"/></svg></span><h3>Meet Venki</h3></div>
           <p class="gw-desc">Application architect, 12+ years in. I like systems that explain themselves.</p>
           <a class="gw-link" href="https://techievenki.ai/about/" target="_blank" rel="noopener noreferrer">My story <svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
-          <a class="gw-go" id="enter-venqi-main" href="/home/" aria-label="Continue to venqi.io"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
+          <a class="gw-go" id="enter-venqi-main" href="/home/" aria-label="Enter Venqi Quantum World"><svg class="gw-ic" aria-hidden="true"><use href="/assets/gateway/icons.svg#arrow-up-right"/></svg></a>
           <div class="gw-portrait"><img src="/assets/gateway/venki.jpg" alt="Venkatesh Duvvuri" width="104" height="128" loading="lazy"></div>
         </article>
 
@@ -195,7 +187,6 @@
 (function(){
 "use strict";
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var SKIP_KEY = "venqi-profile-skip-v1";
 var FEED_URL = "https://techievenki.ai/search.json";
 var SPRITE = "/assets/gateway/icons.svg";
 var FALLBACK_POSTS = [
@@ -206,7 +197,6 @@ var FALLBACK_POSTS = [
 ];
 var gateway = document.getElementById("profile-gateway");
 var feed = document.getElementById("profile-feed");
-var skip = document.getElementById("skip-profile-next-time");
 
 function icon(id){
   var NS = "http://www.w3.org/2000/svg";
@@ -281,18 +271,6 @@ function loadFeed(){
     })
     .catch(function(){ renderFeed(FALLBACK_POSTS); });
 }
-function savePreference(){
-  try {
-    if(skip && skip.checked){ localStorage.setItem(SKIP_KEY, "1"); }
-    else { localStorage.removeItem(SKIP_KEY); }
-  } catch (e) {}
-}
-
-try { if(skip){ skip.checked = localStorage.getItem(SKIP_KEY) === "1"; } } catch (e) {}
-
-Array.prototype.forEach.call(document.querySelectorAll("#enter-venqi,#enter-venqi-main,[data-gw-enter]"), function(link){
-  link.addEventListener("click", savePreference);
-});
 
 var navLinks = Array.prototype.slice.call(gateway.querySelectorAll("[data-gw-nav]"));
 navLinks.forEach(function(link){
