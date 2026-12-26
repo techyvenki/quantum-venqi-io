@@ -34,6 +34,26 @@ A rolling set of links and notes on quantum computing topics.
 - Error mitigation and correction basics
 - Mapping circuits to hardware constraints
 
+## Error Correction
+{: #error-correction }
+
+Current notes cover error mitigation, correction basics, and the hardware constraints that shape reliable quantum circuits.
+
+## Post-Quantum Cryptography
+{: #post-quantum-cryptography }
+
+This topic is on the research map; the reading queue below is the starting point while dedicated notes are developed.
+
+## Quantum and AI
+{: #quantum-ai }
+
+This topic is on the research map; the reading queue below is the starting point while dedicated notes are developed.
+
+## An Architect's Notes
+{: #architect-notes }
+
+Practical notes connect quantum concepts to software architecture, implementation constraints, and system design.
+
 ## Reading Queue
 
 - Nielsen and Chuang

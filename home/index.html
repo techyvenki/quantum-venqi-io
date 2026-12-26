@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>venqi.io — quantum notes by Venki</title>
+<meta name="description" content="Quantum computing notes, tutorials, and experiments by Venki, from qubits and gates to algorithms and error correction.">
 <link rel="canonical" href="https://venqi.io/home/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,8 +85,9 @@ body{
   box-shadow:0 0 22px rgba(123,92,255,.22), inset 0 0 18px rgba(123,92,255,.10);
   font-size:10px;letter-spacing:.2em;
 }
-.pill a{color:var(--ink);text-decoration:none;opacity:.82;transition:opacity .2s,color .2s}
-.pill a:hover,.pill a:focus-visible{opacity:1;color:#fff}
+.pill a,.pill button{color:var(--ink);text-decoration:none;opacity:.82;transition:opacity .2s,color .2s}
+.pill button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+.pill a:hover,.pill a:focus-visible,.pill button:hover,.pill button:focus-visible{opacity:1;color:#fff}
 .pill i{width:22px;height:1px;background:var(--edge);display:block}
 .mode-toggle{
   margin-left:10px;
@@ -189,6 +191,13 @@ h1{
   margin:22px 0 0;max-width:46ch;
   font-size:12.5px;line-height:1.75;color:var(--dim);
 }
+.start-link{
+  display:inline-flex;align-items:center;gap:9px;margin-top:18px;
+  color:var(--spin);font-size:10px;letter-spacing:.1em;text-decoration:none;
+}
+.start-link:hover,.start-link:focus-visible{color:#fff}
+.start-link::after{content:"→"}
+.menu-intro{margin:-10px 0 0;color:var(--dim);font-size:10px;line-height:1.6}
 
 .aux{
   position:absolute;right:0;top:50%;transform:translateY(-34%);
@@ -232,8 +241,8 @@ h1{
 .spot-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}
 .spot-head span{font-size:9px;letter-spacing:.24em;color:var(--dim)}
 .spot-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.spot-head a{font-size:10px;letter-spacing:.18em;color:var(--spin);text-decoration:none;opacity:.9}
-.spot-head a:hover{opacity:1;color:#fff}
+.spot-head a,.spot-head button{font:inherit;font-size:10px;letter-spacing:.18em;color:var(--spin);text-decoration:none;opacity:.9;background:none;border:0;padding:0;cursor:pointer}
+.spot-head a:hover,.spot-head button:hover{opacity:1;color:#fff}
 .spot-sort{
   border:1px solid rgba(180,165,255,.28);
   border-radius:999px;
@@ -497,7 +506,7 @@ h1{
   <header class="top">
     <div class="mark">ven<span class="qbit">q</span>i.io<small>VENKI · QUANTUM</small></div>
     <nav class="pill">
-      <a href="#spotlight" id="nav-latest">LATEST</a><i></i><a href="#" id="nav-writing">ALL POSTS</a><i></i><a href="/">PROFILE</a><i></i><a href="https://techievenki.ai/" target="_blank" rel="noopener noreferrer">TECHIEVENKI.AI &#8599;</a><i></i><a href="mailto:hello@venqi.io">CONTACT</a>
+      <a href="#spotlight" id="nav-latest">LATEST</a><i></i><button type="button" id="nav-writing">ALL POSTS</button><i></i><a href="/">PROFILE</a><i></i><a href="https://techievenki.ai/" target="_blank" rel="noopener noreferrer">TECHIEVENKI.AI &#8599;</a><i></i><a href="mailto:hello@venqi.io">CONTACT</a>
       <span class="mode-toggle" role="group" aria-label="View mode">
         <button type="button" id="mode-cinematic" aria-pressed="true">CINEMATIC</button>
         <button type="button" id="mode-reader" aria-pressed="false">READER</button>
@@ -505,11 +514,13 @@ h1{
     </nav>
   </header>
 
-  <main class="stage">
+  <main>
+  <div class="stage">
     <section class="panel plate">
-      <div class="slug"><b></b><span>STATE VECTOR · LIVE</span></div>
-      <h1 id="head" aria-live="polite"></h1>
-      <p class="blurb" id="blurb">Quantum computing, written down as I learn it — from thirteen years of shipping backend systems into the part of the stack where the maths stops being optional.</p>
+      <div class="slug"><b></b><span>QUANTUM COMPUTING NOTES & GUIDES</span></div>
+      <h1 id="head"></h1>
+      <p class="blurb" id="blurb">Understand qubits, quantum gates, and algorithms with beginner-friendly guides and practical notes from a software architect.</p>
+      <a class="start-link" href="/quantum-learning-path/">New to quantum computing? Start the beginner learning path</a>
     </section>
 
     <aside class="panel aux" aria-hidden="true">
@@ -518,10 +529,11 @@ h1{
       <div class="rd">COHERENCE <span id="rd2">000 μs</span></div>
       <div class="rd">BASIS <span id="rd3">|0&gt;+|1&gt;</span></div>
     </aside>
-  </main>
+  </div>
 
-  <footer class="foot">
-    <div class="ask-label">WHAT ARE YOU LOOKING FOR?</div>
+  <section class="foot" aria-label="Explore quantum topics and latest writing">
+    <div class="ask-label">EXPLORE BY TOPIC</div>
+    <p class="menu-intro">Choose a topic to open its notes, or use the beginner path above to learn in order.</p>
     <ul class="menu" id="menu"></ul>
     <section class="spotlight" id="spotlight" aria-label="Latest writing spotlight">
       <div class="spot-head">
@@ -531,7 +543,7 @@ h1{
             <button type="button" id="sort-newest" aria-pressed="true">NEWEST</button>
             <button type="button" id="sort-pinned" aria-pressed="false">PINNED FIRST</button>
           </div>
-          <a href="#" id="open-archive">SEE ALL POSTS</a>
+          <button type="button" id="open-archive">SEE ALL POSTS</button>
         </div>
       </div>
       <div class="spot-carousel">
@@ -546,7 +558,8 @@ h1{
       <button class="cta ghost" id="mach" aria-pressed="false">THE MACHINE</button>
       <button class="cta ghost" id="port" aria-pressed="false">VEN<span class="qbit">Q</span>I</button>
     </div>
-  </footer>
+  </section>
+  </main>
 
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
@@ -611,12 +624,12 @@ var POSTS = [
 /* ---------------- content ---------------- */
 var TOPICS = [
   {label:"QUBITS & GATES",        line:["TWO STATES","AT ONCE"], url:"/quantum-basics/"},
-  {label:"ERROR CORRECTION",      line:["NOISE IS","THE REAL ENEMY"], url:"/research-notes/"},
-  {label:"POST-QUANTUM CRYPTO",   line:["RSA HAS","AN EXPIRY DATE"], url:"/research-notes/"},
-  {label:"QUANTUM x AI",          line:["TRAINING ON","AMPLITUDES"], url:"/research-notes/"},
-  {label:"AN ARCHITECT'S NOTES",  line:["SHIPPED CODE","MEETS PHYSICS"], url:"/research-notes/"}
+  {label:"ERROR CORRECTION · RESEARCH NOTES", line:["NOISE IS","THE REAL ENEMY"], url:"/research-notes/#error-correction"},
+  {label:"POST-QUANTUM CRYPTO · RESEARCH NOTES", line:["RSA HAS","AN EXPIRY DATE"], url:"/research-notes/#post-quantum-cryptography"},
+  {label:"QUANTUM x AI · RESEARCH NOTES", line:["TRAINING ON","AMPLITUDES"], url:"/research-notes/#quantum-ai"},
+  {label:"AN ARCHITECT'S NOTES · RESEARCH NOTES", line:["SHIPPED CODE","MEETS PHYSICS"], url:"/research-notes/#architect-notes"}
 ];
-var HOME = ["SUPERPOSITION","IS NOT MAGIC"];
+var HOME = ["QUANTUM","MADE CLEAR"];
 
 /* ---------------- scramble headline ---------------- */
 var GLYPH = "01|<>+-*/\\=#%@ΨΦθλ▚▞░▒█";
@@ -682,12 +695,8 @@ document.getElementById("cta").addEventListener("click",function(){
   measure(up?1:-1);
   setTimeout(function(){ showLines(HOME); },3400);
 });
-document.getElementById("nav-writing").addEventListener("click",function(e){
-  e.preventDefault(); openSheet();
-});
-document.getElementById("open-archive").addEventListener("click",function(e){
-  e.preventDefault(); openSheet();
-});
+document.getElementById("nav-writing").addEventListener("click",openSheet);
+document.getElementById("open-archive").addEventListener("click",openSheet);
 
 var modeC=document.getElementById("mode-cinematic");
 var modeR=document.getElementById("mode-reader");
@@ -1226,8 +1235,10 @@ tick.innerHTML=strip+strip;
 
 /* boot */
 showLines(HOME);
-setTimeout(chooseRandomScene, 1400);
-setInterval(chooseRandomScene, 300000);
+if(!reduce){
+  setTimeout(chooseRandomScene, 1400);
+  setInterval(chooseRandomScene, 300000);
+}
 })();
 </script>
 </body>
