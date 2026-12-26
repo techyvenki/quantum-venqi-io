@@ -46,7 +46,23 @@ body.gateway-open{overflow:hidden}
   position:fixed;inset:0;width:100%;height:100%;
   pointer-events:none;z-index:0;
 }
-.gw-lines path{fill:none;stroke:rgba(34,28,18,.22);stroke-width:1.5}
+.gw-base{fill:none;stroke:rgba(34,28,18,.22);stroke-width:1.5}
+
+/* quantum pulse: a violet-to-teal "probability wave" travelling along each contour */
+.gw-flow{fill:none;stroke:url(#gw-wave);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:11 89;opacity:.7}
+.gw-flow use{animation:gw-flow 13s linear infinite}
+.gw-flow .w2{animation-duration:19s;animation-delay:-5s}
+.gw-flow .w3{animation-duration:16s;animation-delay:-9s}
+.gw-flow .w4{animation-duration:21s;animation-delay:-3s}
+.gw-flow .w5{animation-duration:10s;animation-delay:-6s}
+.gw-flow .w6{animation-duration:12s;animation-delay:-1s}
+
+/* qubits: ride the curves and flip between |0> violet and |1> teal on the same 3.6s beat as the q on venqi.io */
+.gw-q{color:#7b5cff;animation:gw-flip 3.6s ease-in-out infinite;filter:drop-shadow(0 0 5px currentColor)}
+.gw-q circle{fill:currentColor}
+.gw-q.q2{animation-delay:-.9s}
+.gw-q.q3{animation-delay:-1.8s}
+.gw-q.q4{animation-delay:-2.7s}
 
 /* ---------- sidebar ---------- */
 .gw-side{
@@ -307,6 +323,8 @@ body.gateway-open{overflow:hidden}
 
 /* ---------- motion ---------- */
 @keyframes gw-left{to{transform:translateX(-50%)}}
+@keyframes gw-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes gw-flip{50%{color:#38e8d0}}
 @keyframes gw-up{to{transform:translateY(-50%)}}
 @keyframes gw-in{from{opacity:0;transform:translateY(14px)}}
 .gw-hero,.gw-tools{animation:gw-in .6s cubic-bezier(.2,.7,.2,1) both}
@@ -366,6 +384,7 @@ body.gateway-open{overflow:hidden}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .gw-flow,.gw-qubits{display:none}
   .gw,.gw *,.gw *::before,.gw *::after{animation:none !important;transition:none !important;scroll-behavior:auto}
   .gw-tools-view,.gw-chip-view{overflow-x:auto}
   .gw-roll{overflow-y:auto}

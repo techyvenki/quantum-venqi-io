@@ -28,12 +28,31 @@ try { localStorage.removeItem("venqi-profile-skip-v1"); } catch (e) {}
 
 <section class="gw" id="profile-gateway" aria-label="Profile">
   <svg class="gw-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <path d="M-20 330C110 285 215 175 292 -20"/>
-    <path d="M520 -20C500 90 560 205 700 262C860 328 1010 296 1115 190C1190 112 1215 40 1190 -20"/>
-    <path d="M1215 -20C1300 60 1330 190 1275 300C1240 372 1340 440 1470 470"/>
-    <path d="M-20 640C150 600 260 690 330 760C400 830 470 880 520 920"/>
-    <path d="M760 930C800 880 900 860 980 905"/>
-    <path d="M1440 600C1380 660 1330 760 1300 920"/>
+    <defs>
+      <linearGradient id="gw-wave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="900">
+        <stop offset="0" stop-color="#7b5cff"/>
+        <stop offset=".55" stop-color="#38e8d0"/>
+        <stop offset="1" stop-color="#7b5cff"/>
+      </linearGradient>
+      <path id="gw-p1" pathLength="100" d="M-20 330C110 285 215 175 292 -20"/>
+      <path id="gw-p2" pathLength="100" d="M520 -20C500 90 560 205 700 262C860 328 1010 296 1115 190C1190 112 1215 40 1190 -20"/>
+      <path id="gw-p3" pathLength="100" d="M1215 -20C1300 60 1330 190 1275 300C1240 372 1340 440 1470 470"/>
+      <path id="gw-p4" pathLength="100" d="M-20 640C150 600 260 690 330 760C400 830 470 880 520 920"/>
+      <path id="gw-p5" pathLength="100" d="M760 930C800 880 900 860 980 905"/>
+      <path id="gw-p6" pathLength="100" d="M1440 600C1380 660 1330 760 1300 920"/>
+    </defs>
+    <g class="gw-base">
+      <use href="#gw-p1"/><use href="#gw-p2"/><use href="#gw-p3"/><use href="#gw-p4"/><use href="#gw-p5"/><use href="#gw-p6"/>
+    </g>
+    <g class="gw-flow">
+      <use href="#gw-p1" class="w1"/><use href="#gw-p2" class="w2"/><use href="#gw-p3" class="w3"/><use href="#gw-p4" class="w4"/><use href="#gw-p5" class="w5"/><use href="#gw-p6" class="w6"/>
+    </g>
+    <g class="gw-qubits">
+      <g class="gw-q q1"><circle r="9" opacity=".16"/><circle r="3.4"/><animateMotion dur="17s" repeatCount="indefinite" rotate="auto"><mpath href="#gw-p1"/></animateMotion></g>
+      <g class="gw-q q2"><circle r="9" opacity=".16"/><circle r="3.4"/><animateMotion dur="24s" repeatCount="indefinite" rotate="auto"><mpath href="#gw-p2"/></animateMotion></g>
+      <g class="gw-q q3"><circle r="9" opacity=".16"/><circle r="3.4"/><animateMotion dur="19s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#gw-p3"/></animateMotion></g>
+      <g class="gw-q q4"><circle r="9" opacity=".16"/><circle r="3.4"/><animateMotion dur="21s" begin="-11s" repeatCount="indefinite" rotate="auto"><mpath href="#gw-p4"/></animateMotion></g>
+    </g>
   </svg>
 
   <aside class="gw-side">
