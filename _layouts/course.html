@@ -1,0 +1,94 @@
+{%- for m in site.data.course -%}
+  {%- for l in m.lessons -%}
+    {%- if l.url == page.url -%}{%- assign module = m -%}{%- assign lesson = l -%}{%- assign number = forloop.parentloop.index -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page.title | escape }} | {{ site.title }}</title>
+  <meta name="description" content="{{ page.subtitle | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23150b2e'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='800' font-size='18' fill='%2338e8d0'>q</text></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/course-player.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <header class="bar">
+    <button type="button" data-role="map" aria-expanded="false" aria-controls="course-map">☰ Course map</button>
+    <a class="brand" href="{{ '/home/' | relative_url }}"><b aria-hidden="true">vq</b>venqi.io</a>
+    <nav aria-label="Site">
+      <a href="{{ '/quick-start/' | relative_url }}">Quick start</a>
+      <a href="{{ '/quantum-learning-path/' | relative_url }}">Learning path</a>
+      <a href="{{ '/research-notes/' | relative_url }}">Research notes</a>
+      <a href="{{ '/' | relative_url }}">Profile</a>
+    </nav>
+    <button type="button" data-role="theme" aria-label="Switch colour theme">Dark</button>
+  </header>
+
+  <aside class="drawer" id="course-map" data-role="drawer" aria-label="Course map" hidden>
+    <h2>Course map</h2>
+    <p data-role="course-count"></p>
+    <div class="meter"><span data-role="course-bar"></span></div>
+    <input type="search" data-role="search" aria-label="Find a topic" placeholder="Find a topic ( / )">
+    <div data-role="modules">
+      {%- for m in site.data.course %}
+      <div class="module">
+        <button type="button" aria-expanded="{% if forloop.index == number %}true{% else %}false{% endif %}">{{ forloop.index }} · {{ m.title | escape }}</button>
+        <ul{% unless forloop.index == number %} hidden{% endunless %}>
+          {%- for l in m.lessons %}
+          <li>{% if l.url %}<a href="{{ l.url | relative_url }}"{% if m.credit %} data-lesson{% endif %}{% if l.url == page.url %} aria-current="page"{% endif %}>{% else %}<span class="soon">{% endif %}<span class="mark" aria-hidden="true"></span><span>{{ l.title | escape }}</span><time>{{ l.time | default: "soon" }}</time>{% if l.url %}</a>{% else %}</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <p class="path">Course {{ number }} · {{ module.title | escape }} › {{ lesson.title | escape }} · {{ lesson.time }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="credit">Courtesy of <strong>IBM Quantum</strong>: follows <a href="{{ module.credit }}" target="_blank" rel="noopener noreferrer">{{ module.title }}</a> by John Watrous (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). Original text and diagrams; not endorsed by IBM.</p>
+    </div>
+
+    <nav class="card steps" aria-label="Steps in this lesson">
+      <ol data-role="track"></ol>
+      <select data-role="jump" aria-label="Jump to a step"></select>
+    </nav>
+
+    <div class="flow">
+      <section class="card lab" data-role="player" aria-label="Interactive lab">
+        <div class="now" data-role="now"></div>
+        <dl class="readout" data-role="stats"></dl>
+        <div class="stage">
+          <svg data-role="svg" viewBox="0 0 720 340" role="img" aria-label="Lesson diagram"></svg>
+          <div class="caption" data-role="caption" hidden></div>
+        </div>
+        <div class="controls" data-role="controls"></div>
+        <p class="feedback" data-role="feedback" role="status" aria-live="polite"></p>
+        <ul class="legend" data-role="legend"></ul>
+        <div class="playbar">
+          <button type="button" data-role="prev">← Back</button>
+          <button type="button" data-role="play" aria-pressed="false">Auto-play</button>
+          <button type="button" data-role="voice" aria-pressed="false">Voice</button>
+          <button type="button" data-role="cc" aria-pressed="false">Captions</button>
+          <button type="button" data-role="speed" aria-label="Playback speed">1×</button>
+          <button type="button" data-role="restart">Restart</button>
+          <button type="button" data-role="full">Full screen</button>
+          <button type="button" class="primary" data-role="next">Continue →</button>
+        </div>
+      </section>
+
+      <article class="card read" data-role="reading"></article>
+    </div>
+    <noscript>{{ content }}</noscript>
+  </main>
+
+  <script src="{{ '/assets/js/lessons/' | append: page.lesson | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/course-player.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# The one place that drives the lesson sidebar, breadcrumb, credit line and "Next lesson".
+# Publish a lesson by giving its line a url and time. A lesson without a url shows as "soon".
+# Modules with a credit follow IBM Quantum courses by John Watrous (content licensed CC BY-SA 4.0).
+- title: Basics of quantum information
+  credit: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information
+  lessons:
+    - {title: Single systems, url: /ibm-quantum-quick-guide/, time: 12 min}
+    - {title: Multiple systems}
+    - {title: Quantum circuits}
+    - {title: Entanglement in action}
+- title: Fundamentals of quantum algorithms
+  credit: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms
+  lessons:
+    - {title: Quantum query algorithms}
+    - {title: Quantum algorithmic foundations}
+    - {title: Phase estimation and factoring}
+    - {title: "Grover's algorithm"}
+- title: General formulation of quantum information
+  credit: https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information
+  lessons:
+    - {title: Density matrices}
+    - {title: Quantum channels}
+    - {title: General measurements}
+    - {title: Purifications and fidelity}
+- title: Foundations of quantum error correction
+  credit: https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction
+  lessons:
+    - {title: Correcting quantum errors}
+    - {title: The stabilizer formalism}
+    - {title: Quantum code constructions}
+    - {title: Fault-tolerant quantum computing}
+- title: Venqi reading notes
+  lessons:
+    - {title: Quick start, url: /quick-start/, time: 5 min}
+    - {title: Quantum basics, url: /quantum-basics/, time: 12 min}
+    - {title: Linear algebra basics, url: /linear-algebra-basics/, time: 10 min}
+    - {title: Learning path, url: /quantum-learning-path/, time: 18 min}

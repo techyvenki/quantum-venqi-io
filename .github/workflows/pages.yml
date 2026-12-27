@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check lessons
+        run: node --test test/lessons.test.mjs
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
