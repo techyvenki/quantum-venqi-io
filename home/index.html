@@ -191,12 +191,36 @@ h1{
   margin:22px 0 0;max-width:46ch;
   font-size:12.5px;line-height:1.75;color:var(--dim);
 }
-.start-link{
-  display:inline-flex;align-items:center;gap:9px;margin-top:18px;
-  color:var(--spin);font-size:10px;letter-spacing:.1em;text-decoration:none;
+/* outside .plate on purpose: the opening scenes fade the plate and block its clicks */
+.hero{width:min(540px,100%);margin-bottom:12px}
+.start-card{
+  display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px 18px;
+  border:1px solid var(--spin);border-radius:16px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(120deg,#1d1245,#0d2b33);
+  animation:beckon 2.6s ease-in-out infinite;transition:transform .2s;
 }
-.start-link:hover,.start-link:focus-visible{color:#fff}
-.start-link::after{content:"→"}
+.start-card:hover,.start-card:focus-visible{transform:translateY(-3px);border-color:#fff}
+.start-q{
+  flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;
+  border:2px solid var(--phase);color:var(--spin);font-weight:600;font-size:15px;
+}
+.start-q::before{content:"|0⟩";animation:ket 2.4s steps(1) infinite}
+.start-card:hover .start-q::before,.start-card:focus-visible .start-q::before{content:"|1⟩";animation:none}
+.start-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.start-text small{color:var(--spin);font-size:10px;letter-spacing:.14em}
+.start-text strong{font-family:"Martian Mono",monospace;font-size:15px;line-height:1.35}
+.start-text span{color:rgba(232,228,245,.75);font-size:11px}
+.start-go{
+  margin-left:auto;flex:none;padding:10px 16px;border-radius:999px;
+  background:var(--spin);color:#05040a;font-weight:600;font-size:12px;letter-spacing:.12em;text-align:center;
+}
+@keyframes beckon{0%,100%{box-shadow:0 0 0 0 rgba(56,232,208,.45)}50%{box-shadow:0 0 24px 4px rgba(56,232,208,.28)}}
+@keyframes ket{50%{content:"|1⟩"}}
+body.reader .hero{width:min(760px,100%)}
+body.reader .start-card,body.reader .start-q::before{animation:none}
+@media (max-width:820px){.hero{width:100%;margin-bottom:14px}.hero .plate{margin-bottom:0}}
+@media (max-width:420px){.start-card{flex-wrap:wrap;gap:12px;padding:14px}.start-text{flex:1}.start-go{width:100%}}
+@media (prefers-reduced-motion:reduce){.start-card,.start-q::before{animation:none}.start-card{transition:none}}
 .menu-intro{margin:-10px 0 0;color:var(--dim);font-size:10px;line-height:1.6}
 
 .aux{
@@ -516,12 +540,22 @@ h1{
 
   <main>
   <div class="stage">
-    <section class="panel plate">
-      <div class="slug"><b></b><span>QUANTUM COMPUTING NOTES & GUIDES</span></div>
-      <h1 id="head"></h1>
-      <p class="blurb" id="blurb">Understand qubits, quantum gates, and algorithms with beginner-friendly guides and practical notes from a software architect.</p>
-      <a class="start-link" href="/ibm-quantum-quick-guide/">New to quantum computing? Try the interactive quick lesson</a>
-    </section>
+    <div class="hero">
+      <section class="panel plate">
+        <div class="slug"><b></b><span>QUANTUM COMPUTING NOTES & GUIDES</span></div>
+        <h1 id="head"></h1>
+        <p class="blurb" id="blurb">Understand qubits, quantum gates, and algorithms with beginner-friendly guides and practical notes from a software architect.</p>
+      </section>
+      <a class="start-card" href="/ibm-quantum-quick-guide/">
+        <span class="start-q" aria-hidden="true"></span>
+        <span class="start-text">
+          <small>NEW TO QUANTUM COMPUTING?</small>
+          <strong>Try the interactive lesson</strong>
+          <span>10 clickable steps · 12 min · beginner</span>
+        </span>
+        <span class="start-go">START →</span>
+      </a>
+    </div>
 
     <aside class="panel aux" aria-hidden="true">
       <div class="bars" id="bars"></div>
@@ -533,7 +567,7 @@ h1{
 
   <section class="foot" aria-label="Explore quantum topics and latest writing">
     <div class="ask-label">EXPLORE BY TOPIC</div>
-    <p class="menu-intro">Choose a topic to open its notes, or use the beginner path above to learn in order.</p>
+    <p class="menu-intro">Choose a topic to open its notes, or start the interactive lesson above to learn in order.</p>
     <ul class="menu" id="menu"></ul>
     <section class="spotlight" id="spotlight" aria-label="Latest writing spotlight">
       <div class="spot-head">
